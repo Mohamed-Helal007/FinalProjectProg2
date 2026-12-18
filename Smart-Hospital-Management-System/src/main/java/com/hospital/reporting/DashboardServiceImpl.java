@@ -65,7 +65,7 @@ public final class DashboardServiceImpl implements DashboardService {
                 continue;
             }
             appointmentsToday++;
-            if (appointment.getState().getStatus() == AppointmentStatus.CANCELLED) {
+            if (appointment.getStatus() == AppointmentStatus.CANCELLED) {
                 cancellationsToday++;
             }
         }

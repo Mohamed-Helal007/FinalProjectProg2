@@ -1,5 +1,6 @@
 package com.hospital.scheduling;
 
+import com.hospital.core.IdGenerator;
 import com.hospital.exception.*;
 import com.hospital.persistence.Repository;
 import com.hospital.validation.*;
@@ -23,7 +24,8 @@ public class DoctorDepartmentServiceImpl implements DoctorDepartmentService {
         if (departments.findAll().stream().anyMatch(d -> d.getName().equalsIgnoreCase(name.trim()))) {
             throw new IllegalArgumentException("Department already exists: " + name);
         }
-        Department d = new Department(Ids.next("DEPT-", 2, departments.findAll()), name.trim(), description, true);
+        List<String> deptIds = departments.findAll().stream().map(Department::getId).toList();
+        Department d = new Department(IdGenerator.nextSequentialId("DEPT-", 1, 2, deptIds), name.trim(), description, true);
         departments.save(d);
         return d;
     }
@@ -31,7 +33,8 @@ public class DoctorDepartmentServiceImpl implements DoctorDepartmentService {
     @Override public Doctor addDoctor(String fullName, String departmentId, String specialty, BigDecimal fee,
                                       int slotMinutes, DoctorSchedule schedule) {
         requireActiveDepartment(departmentId);
-        String id = doctors.findAll().isEmpty() ? "D-101" : Ids.next("D-", 3, doctors.findAll());
+        String id = IdGenerator.nextSequentialId("D-", 101, 3,
+                doctors.findAll().stream().map(Doctor::getId).toList());
         Doctor d = new Doctor(id, fullName, departmentId, specialty, fee, slotMinutes, true, schedule);
         ValidationResult result = validator.validate(d);
         if (!result.isValid()) throw new IllegalArgumentException(result.getErrors().toString());
@@ -64,7 +67,7 @@ public class DoctorDepartmentServiceImpl implements DoctorDepartmentService {
 
     @Override public Doctor getDoctor(String doctorId) {
         return doctors.findById(doctorId)
-                .orElseThrow(() -> new EntityNotFoundException("Doctor not found: " + doctorId));
+                .orElseThrow(() -> new EntityNotFoundException("Doctor not found: " , doctorId));
     }
 
     @Override public List<Doctor> getDoctorsByDepartment(String departmentId) {
@@ -73,7 +76,7 @@ public class DoctorDepartmentServiceImpl implements DoctorDepartmentService {
 
     private void requireActiveDepartment(String id) {
         Department dep = departments.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Department not found: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Department not found: " , id));
         if (!dep.isActive()) throw new IllegalArgumentException("Department is inactive: " + id);
     }
 }

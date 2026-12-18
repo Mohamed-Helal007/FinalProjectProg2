@@ -1,10 +1,9 @@
 package com.hospital.billing;
 
 import com.hospital.clinical.DispenseRecord;
-import com.hospital.clinical.PrescriptionItem;
 
 import java.math.BigDecimal;
-import java.util.Objects;
+import java.util.*;
 
 public final class MedicationChargeAdapter implements BillableItem {
     private final DispenseRecord dispense;
@@ -26,8 +25,13 @@ public final class MedicationChargeAdapter implements BillableItem {
     @Override
     public int getQuantity() {
         int quantity = 0;
-        for (PrescriptionItem item : dispense.getDispensedItems()) {
-            quantity += item.getDispensedQty();
+        Map<String, Integer> items = dispense.getDispensedItems();
+        if (items != null) {
+            for (Integer qty : items.values()) {
+                if (qty != null) {
+                    quantity += qty;
+                }
+            }
         }
         return quantity;
     }

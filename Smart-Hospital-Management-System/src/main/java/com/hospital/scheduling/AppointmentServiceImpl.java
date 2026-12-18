@@ -1,5 +1,6 @@
 package com.hospital.scheduling;
 
+import com.hospital.core.IdGenerator;
 import com.hospital.exception.*;
 import com.hospital.persistence.Repository;
 import com.hospital.validation.*;
@@ -28,13 +29,16 @@ public class AppointmentServiceImpl implements AppointmentService {
 
     @Override public Appointment bookAppointment(String patientId, String doctorId, LocalDateTime dateTime) {
         if (!isActivePatient.test(patientId)) {
-            throw new EntityNotFoundException("No active patient: " + patientId);
+            throw new EntityNotFoundException("No active patient: " , patientId);
         }
         Doctor doctor = activeDoctor(doctorId);
         String prefix = "APT-" + dateTime.getYear() + "-";
-        List<Appointment> sameYear = appointments.findAll().stream()
-                .filter(a -> a.getId().startsWith(prefix)).toList();
-        Appointment a = new Appointment(Ids.next(prefix, 4, sameYear), patientId, doctorId,
+        List<String> sameYearIds = appointments.findAll().stream()
+                .filter(a -> a.getId().startsWith(prefix))
+                .map(Appointment::getId)
+                .toList();
+        String id = IdGenerator.nextSequentialId(prefix, 1, 4, sameYearIds);
+        Appointment a = new Appointment(id, patientId, doctorId,
                 doctor.getDepartmentId(), dateTime, doctor.getSlotDurationMinutes(), AppointmentStatus.BOOKED);
         ValidationResult result = validator.validate(a);
         if (!result.isValid()) throw new IllegalArgumentException(result.getErrors().toString());
@@ -73,7 +77,7 @@ public class AppointmentServiceImpl implements AppointmentService {
 
     @Override public Appointment getAppointment(String id) {
         return appointments.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Appointment not found: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Appointment not found: " , id));
     }
 
     @Override public List<Appointment> getDoctorDailySchedule(String doctorId, LocalDate date) {

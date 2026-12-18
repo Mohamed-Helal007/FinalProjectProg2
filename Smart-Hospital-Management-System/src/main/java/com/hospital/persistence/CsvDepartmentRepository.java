@@ -10,7 +10,7 @@ public class CsvDepartmentRepository extends AbstractCsvRepository<Department, S
         super(dataDir.resolve("departments.csv"));
         loadAll();
     }
-    @Override protected List<String> header() {
+    @Override protected List<String> getHeaders() {
         return List.of("departmentId", "name", "description", "active");
     }
     @Override protected List<String> toRow(Department x) {

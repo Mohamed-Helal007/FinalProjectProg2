@@ -10,7 +10,7 @@ public class CsvQueueRepository extends AbstractCsvRepository<QueueEntry, String
         super(dataDir.resolve("queue_entries.csv"));
         loadAll();
     }
-    @Override protected List<String> header() {
+    @Override protected List<String> getHeaders() {
         return List.of("tokenId", "patientId", "doctorId", "appointmentId",
                 "priority", "status", "checkInTime", "noResponseCount");
     }

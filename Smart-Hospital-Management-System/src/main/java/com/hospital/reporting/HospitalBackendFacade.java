@@ -6,7 +6,7 @@ import com.hospital.billing.InvoiceContext;
 import com.hospital.billing.BillableItem;
 import com.hospital.billing.Payment;
 import com.hospital.billing.PaymentMethod;
-import com.hospital.clinical.HospitalEventBus;
+import com.hospital.clinical.event.HospitalEventBus;
 import com.hospital.exception.HospitalException;
 
 import java.math.BigDecimal;

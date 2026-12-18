@@ -1,6 +1,7 @@
 package com.hospital.billing;
 
 import com.hospital.core.TransactionCoordinator;
+import com.hospital.core.TransactionalRepository;
 import com.hospital.exception.EntityNotFoundException;
 import com.hospital.exception.HospitalException;
 import com.hospital.persistence.Repository;
@@ -68,7 +69,7 @@ public final class BillingServiceImpl implements BillingService {
             throw new InvalidPaymentException("Invalid payment: " + result.getErrors());
         }
 
-        transactionCoordinator.snapshot(invoiceRepository, paymentRepository);
+        transactionCoordinator.begin((TransactionalRepository) invoiceRepository, (TransactionalRepository) paymentRepository);
         try {
             invoice.applyPayment(amount);
             paymentRepository.save(payment);
@@ -84,7 +85,7 @@ public final class BillingServiceImpl implements BillingService {
     public Invoice findInvoice(String invoiceId) throws HospitalException {
         Invoice invoice = invoiceRepository.findById(invoiceId).orElse(null);
         if (invoice == null) {
-            throw new EntityNotFoundException("Invoice not found: " + invoiceId);
+            throw new EntityNotFoundException("Invoice", invoiceId);
         }
         return invoice;
     }

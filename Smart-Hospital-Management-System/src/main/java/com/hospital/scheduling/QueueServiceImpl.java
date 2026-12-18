@@ -1,6 +1,7 @@
 package com.hospital.scheduling;
 
 import com.hospital.clinical.event.HospitalEventBus;
+import com.hospital.core.IdGenerator;
 import com.hospital.exception.*;
 import com.hospital.persistence.Repository;
 import java.time.*;
@@ -36,7 +37,9 @@ public class QueueServiceImpl implements QueueService {
         }
         AppointmentStatus old = a.getStatus();
         a.checkIn();
-        QueueEntry e = new QueueEntry(Ids.next("Q-", 3, queue.findAll()), patientId, a.getDoctorId(),
+        String id = IdGenerator.nextSequentialId("Q-", 1, 3,
+                queue.findAll().stream().map(QueueEntry::getId).toList());
+        QueueEntry e = new QueueEntry(id, patientId, a.getDoctorId(),
                 appointmentId, priority, QueueStatus.WAITING, LocalDateTime.now(clock), 0);
         try {
             queue.save(e);
@@ -135,12 +138,12 @@ public class QueueServiceImpl implements QueueService {
     }
 
     private QueueEntry entry(String id) {
-        return queue.findById(id).orElseThrow(() -> new EntityNotFoundException("Token not found: " + id));
+        return queue.findById(id).orElseThrow(() -> new EntityNotFoundException("Token not found: " , id));
     }
 
     private Appointment appointment(String id) {
         return appointments.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Appointment not found: " + id));
+                .orElseThrow(() -> new EntityNotFoundException("Appointment not found: " , id));
     }
 
     private void publish(String type, String summary) {

@@ -9,7 +9,7 @@ public class DoctorSchedule {
     public boolean isEmpty() { return weeklyHours.isEmpty(); }
     
     public boolean isWithinWorkingHours(LocalDateTime start, int minutes) {
-        localDateTime end = start.plusMinutes(minutes);
+        LocalDateTime end = start.plusMinutes(minutes);
         DayOfWeek day = start.getDayOfWeek();
         TimeRange hours = weeklyHours.get(day);
        return hours != null && end.toLocalDate().equals(start.toLocalDate())
