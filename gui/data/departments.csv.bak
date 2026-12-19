@@ -1,0 +1,6 @@
+departmentId,name,description,active
+DEPT-01,Cardiology,"Heart, vascular care & ECG diagnostics",true
+DEPT-02,Neurology,"Brain, spine & nervous system disorders",true
+DEPT-03,Pediatrics,"Infants, children & adolescent medicine",true
+DEPT-04,Orthopedics,"Musculoskeletal, trauma & joint care",true
+DEPT-05,Internal Medicine,Comprehensive adult primary care,true

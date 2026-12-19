@@ -1,0 +1,4 @@
+consultationId,appointmentId,patientId,doctorId,bp,hr,temp,spo2,symptoms,diagnosis,notes,completedAt
+CON-0001,APT-2026-0001,P-1003,D-101,138/88,84,36.8,97,"Mild chest tightness on exertion, occasional fatigue",Stage 1 Hypertension & Mild Dyslipidemia,"Recommended low-sodium diet, daily BP log, lipid panel follow-up in 4 weeks.",2026-12-15T10:28
+CON-0002,APT-2026-0002,P-1005,D-104,126/80,72,36.6,98,Persistent right knee stiffness after walking,Mild Knee Osteoarthritis,"Physiotherapy twice weekly, avoid high-impact activity.",2026-12-16T11:55
+CON-0003,APT-2026-0003,P-1006,D-102,118/76,76,36.7,99,Recurrent throbbing headache with photophobia,Migraine without Aura,Trigger diary initiated; acute therapy prescribed.,2026-12-17T14:25

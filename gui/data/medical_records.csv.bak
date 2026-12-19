@@ -1,0 +1,4 @@
+recordId,patientId,consultationId,summary,recordedAt
+MR-0001,P-1003,CON-0001,Stage 1 Hypertension & Mild Dyslipidemia,2026-12-15T10:28
+MR-0002,P-1005,CON-0002,Mild Knee Osteoarthritis,2026-12-16T11:55
+MR-0003,P-1006,CON-0003,Migraine without Aura,2026-12-17T14:25

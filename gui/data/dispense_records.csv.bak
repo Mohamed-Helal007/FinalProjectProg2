@@ -1,0 +1,2 @@
+dispenseId,prescriptionId,pharmacistId,itemsDispensed,totalCharge,dispensedAt
+DSP-0001,RX-0001,pharmacist,TUVELTAwMg:30,2550.00,2026-12-15T11:05

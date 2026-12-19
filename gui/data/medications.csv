@@ -1,0 +1,9 @@
+medicationId,name,category,stockQty,reorderThreshold,unitPrice
+MED-001,Amoxicillin 500mg,Antibiotic,120,25,45.00
+MED-002,Atorvastatin 20mg,Cardiology,14,20,85.00
+MED-003,Paracetamol 1g,Analgesic,240,40,18.00
+MED-004,Metformin 850mg,Endocrine,90,30,32.00
+MED-005,Sumatriptan 50mg,Neurology,0,15,110.00
+MED-006,Omeprazole 40mg,Gastro,11,20,54.00
+MED-007,Ibuprofen 400mg,NSAID,165,30,22.00
+MED-008,Azithromycin 500mg,Antibiotic,75,20,68.00

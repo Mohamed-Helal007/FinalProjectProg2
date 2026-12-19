@@ -1,0 +1,6 @@
+invoiceId,patientId,consultationId,lineItemsSerialized,subtotal,discount,total,paidAmount,status,issuedAt
+INV-2026-0001,P-1003,CON-0001,CON-0001~Consultation - Dr. Karim Mansour~1~650.00;LAB-0001~Full Lipid Panel & ECG~1~320.00,970.00,48.50,946.50,946.50,PAID,2026-12-14T12:00
+INV-2026-0002,P-1005,CON-0002,CON-0002~Consultation - Dr. Salma Hassan~1~600.00;LAB-0002~Right Knee Digital X-Ray~1~280.00,880.00,44.00,861.00,500.00,PARTIALLY_PAID,2026-12-16T13:15
+INV-2026-0003,P-1006,CON-0003,CON-0003~Consultation - Dr. Nadia El-Sayed~1~700.00;LAB-0003~CBC & Electrolytes Panel~1~190.00,890.00,44.50,870.50,0,UNPAID,2026-12-17T15:00
+INV-2026-0004,P-1001,CON-0000,SRV-ECG~Emergency ECG Screening~1~450.00;SRV-CAR~Cardiology Follow-up~1~650.00,1100.00,55.00,1070.00,1070.00,PAID,2026-12-18T17:20
+INV-2026-0005,P-1007,CON-0004,SRV-PED~Pediatric Urgent Visit~1~450.00;SRV-IMM~Immunity Assessment~1~290.00,740.00,37.00,728.00,728.00,PAID,2026-12-19T09:45

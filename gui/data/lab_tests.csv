@@ -1,0 +1,4 @@
+testId,consultationId,patientId,testName,fee,status,requestedAt
+LAB-0001,CON-0001,P-1003,Full Lipid Panel & ECG,320.00,COMPLETED,2026-12-15T10:20
+LAB-0002,CON-0002,P-1005,Right Knee Digital X-Ray,280.00,IN_PROGRESS,2026-12-16T11:50
+LAB-0003,CON-0003,P-1006,CBC & Electrolytes Panel,190.00,REQUESTED,2026-12-17T14:15
